@@ -89,4 +89,108 @@ insert into customers (customerid,first_name,email) values
 #end
 #where customerid in (101,102,103,104);
 
+#1st IS NULL
+use bankingdb;
+select * from customers
+where phone is null;
+select * from Customers
+where date_of_birth is null;
+
+#2nd IN NOT NULL
+select * from customers
+where last_name is not null;
+
+use bankingdb;
+select * from customers;
+alter table customer add column last_name where 107;
+insert into accounts values(
+(202,"saving",30000,102),
+(203,"current",40000,103),
+204,"Business",50000,104);
+
+use bankingdb;
+select * from customers
+where first_name like "U%";
+
+use bankingdb;
+select * from customers;
+
+#Upper case 
+select *,upper(first_name) from customers;
+
+#Lower case
+select *,lower(first_name) as name,lower(last_name) as surname from customers;
+
+#Length
+select *,length(first_name) from customers;
+
+#Trim  remove the extra places
+select *,trim(first_name) from customers;
+
+#Concat.....combine
+select *,concat(first_name," ", last_name," ",email) from customers;
+
+#concat_ws
+select *,concat_ws("   =   ",first_name,last_name,email,phone) from customers;
+
+#Left
+select *,left(first_name,3) from customers;
+
+#Right
+select *,right(first_name,3) from customers;
+
+#Middle ka letter OR / Sub_string
+select *,mid(first_name,2,3) from customers;
+select *,substr(first_name,2,3) from customers;
+
+#Replace
+select *,replace(First_name,"ujwala","ujju") from customers;
+
+select avg(balance) from account;
+
+use college;
+select * from students;
+
+alter table students add Date_col datetime default Now();
+
+insert into students (studentid, student_name, age, email, course, phone_no, college_name, country)
+(11, 'ujwala', 22, 'chardeujwala@gmail', 'commerce', 8765456789, 'NMV', 'india',);
+
+use bankingdb;
+select * from customers;
+
+#Datedifferance Between the two Dates
+
+select *, datediff(curdate(),date_of_birth) from customers;
+select *, datediff(accountcreationdate,date_of_birth) from customers;
+select *,datediff(current_date, date_of_birth) as date_diff from customers;
+
+#Date add with the interval
+select *,date_add(date_of_birth, interval 1 day) from customers;
+select *,date_add(date_of_birth, interval -20 year) from customers;
+
+#Datesubstract
+select *,date_sub(date_of_birth, interval 10 year) from customers;
+
+select * from customers;
+select *,upper(first_name) from customers;
+select *,lower(Last_name) from customers;
+select *,left(First_name, 3) from customers;
+select *,concat(First_name," ",Last_name) as Name_Combine from customers;
+
+select round(50000) as round_value;
+select * from customers;
+
+select ceil(89.20) as ceiling_value;
+
+alter table customers add Date_col datetime default Now();
+
+select *,year(date_col) from customers;
+select *,Month(date_col) from customers;
+select *,date(date_col) from customers;
+
+select *,monthname(date_col) from customers;
+
+select *,month(date_of_birth) as Birthmonth from customers;
+select *,datediff(current_Date, date_of_birth) as date_diff from customers;
 

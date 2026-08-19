@@ -80,9 +80,72 @@ order by audiencescore desc limit 7 offset 9;
 select * from film
 order by movie desc limit 3 offset 5;
 
+use movies;
+select * from film;
 
+#insert the records
+use bankingdb;
+insert into accounts values(
+(202,"saving",30000,102),
+(203,"current",40000,103),
+204,"business",50000,104);
 
+use movies;
+select * from film;
+select distinct genre from film;
 
+select * from film
+order by Audiencescore desc limit 3 offset 4;
+select * from film
+order by story asc limit 2;
 
+use movies;
+select * from film;
 
+#Aggregation Funcation
+#Before the from 
+
+select count(*) from film;
+select sum(budget) from film;
+select avg(profitability) from film;
+select min(audiencescore) from film;
+select max(openprofit) from film;
+
+# find out the max score of all genre..
+select genre, max(audiencescore) as score from film
+group by genre
+order by score desc limit 3;
+
+select movie, max(openprofit) as openprofit from film
+group by movie
+order by openprofit desc limit 5;
+
+select movie, max(profitability) as profitbility from film
+group by movie
+order by profitability desc;
+
+#Having
+select genre, sum(budget) from film
+where leadstudio in ("Disney")
+group by genre
+having sum(budget)>1000;
+
+select genre, round(avg(audiencescore),1) as score from film
+where year between 2010 and 2012
+group by genre
+having score >70
+order by score desc;
+
+select movie,round( max(budget),2) as movie from film
+where year between 2009 and 2011
+group by movie
+having movie < 200
+order by movie desc
+limit 3  offset 3;
+
+use movies;
+select * from film;
+
+select ceil(avg(audiencescore)) from film;
+select ceil(avg(RottenTomatoes)) from film;
 
