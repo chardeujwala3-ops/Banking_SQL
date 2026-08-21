@@ -223,6 +223,11 @@ CASE
 when Employee_age >=43 then 'High'
 Else 'low'
 End as Age_Status from employee;
+select employee_name, salary,
+CASE
+when salary >=50000 then 'High'
+else 'low'
+end salary_status from employee;
 
 use employeedb;
 select * from employee;
@@ -248,3 +253,159 @@ group by city;
 select employee_name, count(employee_age) from employee 
 group by employee_name;
 
+#Limit
+select * from employee 
+limit 3;
+select * from employee 
+Limit 2;
+
+#Distinct
+select distinct city 
+from employee;
+select distinct employee_name 
+from employee;
+
+#Union....Duplicates value remove hotat.
+select employee_name from employee 
+Union
+select employee_name from employee;
+
+#Union All.....Duplicate value thavnya sathi.
+select salary from employee 
+union all 
+select salary from employee;
+
+#Is Null
+select * from employee 
+where salary is null;
+
+#Is Not Null
+select * from employee 
+where employee_email is not null;
+
+#Alias/As....short name krnya sathi use hote 
+select employee_name As Name
+from employee;
+
+use employeedb;
+select * from employee;
+
+#STRING FUNCTION 
+#1st upper()
+select UPPER(employee_Name)
+from employee;
+
+#2nd Lower()
+select lower(employee_surname)
+from employee;
+
+#3rd Length()
+select length(employee_name)
+as Length_name from employee;
+
+#4th Concat() combine karne
+select concat(employee_name,'  ',employee_email)
+as concat_name_email from employee;
+
+#5th Concat_ws()
+select concat_ws(' - ', employee_name, employee_surname, employee_email, salary)
+as concat_format from employee;
+
+alter table employee 
+drop column date;
+
+use employeedb;
+select * from employee;
+
+alter table employee 
+add column Date_of_birth date;
+
+Update employee
+set Date_of_birth = '2005-03-15'
+where employee_id = 1;
+update employee 
+set Date_of_birth = '1998-12-25'
+where employee_id = 2;
+update employee 
+set date_of_birth = '2005-10-24'
+where employee_id = 3;
+update employee 
+set date_of_birth = '2005-03-28'
+where employee_id = 4;
+
+select * from employee;
+
+#DATE FUNCTIONS
+#1st Datediff
+select datediff(curdate(), date_of_birth) as date_diff
+from employee;
+select *, datediff(curdate(), date_of_birth) as date_diff from employee;
+select datediff('2025-03-15', '2026-03-15') as date_diff;
+select *, datediff(curdate(), date_col) from employee;
+
+#2nd Date_Add
+select *, date_add(date_of_birth, interval 1 day) from employee;
+select *, date_add(date_col, interval 2 day) as date_add from employee;
+
+#3rd Date_sub
+select *, date_sub(date_of_birth, interval 5 month) as month_sub from employee;
+select *, date_sub(date_col, interval 2 year) from employee;
+
+#4th Date_Formate
+select *, date_format(date_of_birth, "%y-%m-%d") from employee;
+select *, date_format(date_col, "%Y/%M/%D") from employee;
+
+select *, date(date_col) from employee;
+select *,month(date_col) from employee;
+select *, year(date_col) from employee;
+
+#Monthname
+select monthname('2025-07-05');
+select monthname(date_col) from employee;
+
+#DAYNAME() — हे बाकी
+#DAYOFWEEK() — बाकी
+# DAYOFYEAR() — बाकी
+# WEEK() — बाकी
+# QUARTER() — बाकी
+# LAST_DAY() — बाकी
+# NOW() — बाकी
+# CURTIME() — बाकी 
+
+#Dayname
+select dayname(2024-08-07);
+
+#Dayofweek
+select dayofweek(2023-02-03);
+
+#Windows Function 
+select employee_name, salary,
+row_number() over (order by salary) as Row_num
+from employee;
+
+CREATE TABLE department (
+    dept_id INT,
+    department VARCHAR(50)
+);
+select * from employee;
+
+CREATE TABLE department (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(50),
+    location VARCHAR(50)
+);
+SELECT * FROM department;
+
+SHOW TABLES;
+select * from department;
+
+INSERT INTO department (dept_id, department)
+VALUES (1, 'IT');
+INSERT INTO department (dept_id, department)
+VALUES (2, 'HR');
+insert into department (dept_id, department)
+values (3, 'Finance');
+insert into department (dept_id, department)
+values (4, 'Sales');
+
+#Joins

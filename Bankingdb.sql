@@ -194,3 +194,123 @@ select *,monthname(date_col) from customers;
 select *,month(date_of_birth) as Birthmonth from customers;
 select *,datediff(current_Date, date_of_birth) as date_diff from customers;
 
+use bankingdb;
+select * from customers;
+select * from account;
+
+Insert into account values
+(201, "commerce", "25000", 101);
+insert into account values
+(202, "management", "30000", 102),
+(203, "it_sector", "20000", 103),
+(204, "all_strem", "10000", 104);
+
+#Joins
+#Inner join - return only matching records from both table
+select * from customers c
+Inner join Account A 
+ON C. customerid = A. customerid;
+
+#Outer Join - Sub Types
+#1st Left Join
+select * from customers C
+Left join Account A 
+On C. customerid = A. customerid;
+
+#2nd Right Join 
+select * from customers C 
+Right Join Account A 
+on C. customerid = A. customerid;
+
+#3rd Full Join
+select * from customers C 
+Left Join Account A 
+on C. customerid = A. customerid
+Union
+select * from customers C 
+Right Join Account A 
+on C. customerid = A. customerid;
+
+#Cross Join 
+select * from customers
+cross join account;
+
+Use college;
+select * from students;
+alter table students add column teacherid int;
+
+alter table students
+drop column email;
+alter table students
+drop column course;
+alter table students
+drop column college_name;
+alter table students
+drop column country;
+
+insert into students values
+(101, "ujwala", 22, 987656789, "2026-08-20", 201),
+(102, "saloni", 22, 876545678, "2025-03-12", 202),
+(103, "Harshal", 22, 876545687, "2005-10-24", 203);
+
+#Self Join 
+select c1. student_name from students c1 
+join students c2
+on c1. studentid = c2. teacherid;
+
+#Natural Join
+
+
+
+use bankingdb;
+select * from transactions;
+
+#Insert in transactions
+
+insert into transactions values
+(301, "2025-05-10", 20000, "Deposit", 201),
+(302, "2025-05-10", 10000, "withdrawl", 202),
+(303, "2024-04-08", 3000, "Deposit", 203),
+(304, "2025-07-06", 5000, "withdrawl", 204);
+
+alter table transactions 
+add column account_id int;
+
+select * from account;
+select * from transactions;
+
+#Inner join
+select * from account as A
+inner join transactions as T
+on A. accountid = T. account_id;
+
+select 
+a.accountid,
+a.account_type,
+a.balance,
+t.transactionid,
+t.transaction_type;
+
+#left join 
+select * from account A 
+left join transactions T 
+on A. accountid = T. account_id;
+
+#right join 
+select * from account A 
+right join transactions T
+on A. accountid = T. account_id;
+
+select * from account A 
+inner join transactions T 
+on A. accountid = T. account_id
+where A. Balance > 10000;
+
+select * from account A 
+inner join transactions T 
+on A. accountid = T. account_id
+where T. transaction_type = "deposit";
+
+
+
+
