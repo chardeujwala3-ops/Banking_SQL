@@ -149,3 +149,18 @@ select * from film;
 select ceil(avg(audiencescore)) from film;
 select ceil(avg(RottenTomatoes)) from film;
 
+use movies;
+select * from film;
+
+select movie from film
+where audiencescore > 80 and genre = "Action";
+
+select * from film 
+where audiencescore > 20 or
+Genre in (select avg(profitability) from film where genre in ("action", "comedy"));
+
+select movie from film
+where audiencescore > 30 or
+Genre In (select max(profitability) from film where genre in ("action", "comedy"));
+
+

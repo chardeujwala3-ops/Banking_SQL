@@ -311,6 +311,56 @@ inner join transactions T
 on A. accountid = T. account_id
 where T. transaction_type = "deposit";
 
+select * from account;
+
+#Sub_Query
+select avg(Balance) from account;
+select *,
+(select avg(balance) from account)
+from account;
+
+select *,
+(select max(balance) from account)
+from account;
+
+select *,
+(select min(balance) from account)
+from account;
+
+#Main query
+select *,
+(select avg(balance) from account) as avg_sal,
+(select max(balance) from account) as max_sal,
+(select min(balance) from account) as min_sal
+from account;
+
+#sub query
+select * from account
+where balance > (select avg(balance) from account);
+
+use bankingdb;
+select * from transactions;
+
+select avg(amount) from transactions;
+
+select * from transactions
+where amount > (select avg(amount) from transactions);
+
+select * from account
+where balance > (select avg(balance) from account);
+
+select * from account;
+select * from transactions;
+
+select * from transactions 
+where transaction_type in (select transaction_type from transactions where transaction_type = 'Deposit');
+
+select * from account
+where balance = (select max(balance) from account);
+
+
+
+
 
 
 
