@@ -358,9 +358,100 @@ where transaction_type in (select transaction_type from transactions where trans
 select * from account
 where balance = (select max(balance) from account);
 
+# Windows Function:
+#Aggregation  windows function
+use bankingdb;
+select * from account;
 
+select *,
+avg(Balance) over (partition by account_type) from account;
+select *,
+max(balance) over (partition by account_type) from account; 
+select *,
+min(Balance) over (partition by account_type) from account;
 
+update account 
+set balance = 30000
+where accountid = 201;
+insert into account values
+(205, "management", 80000, 105);
 
+#Ranking Windows Functions
+#1st Rank
+select *,
+rank() over (order by balance desc) from account;
 
+#2nd Row_number
+select *,
+row_number() over (order by balance desc) from account;
 
+#3rd Dence_rank
+select *,
+dense_rank() over (order by balance desc) from account;
+select *, 
+dense_rank() over (partition by account_type order by balance desc) 
+from account;
 
+#Values Windows Function
+#1st Lag - previous one
+select *,
+lag (balance) over (partition by account_type order by balance )
+from account;
+
+#2nd lead - next one/ record
+select *,
+lead (balance) over (partition by account_type order by balance )
+from account;
+
+#3rd first_value
+select *,
+first_value (balance) over (partition by account_type order by balance) from account;
+
+#4th last_value
+select *,
+last_value (balance) over (partition by account_type order by balance) from account;
+
+#5th nth_value
+select *,
+nth_value (Balance ,2) over (partition by account_type order by balance) from account;
+
+use bankingdb;
+select * from account;
+#SubQuery 
+select *, count(balance) over (partition by account_type order by balance) from account;
+
+update account 
+set account_type = 'commerce'
+where accountid = 204;
+
+select * from loans;
+
+alter table loans
+add column customer_id int;
+
+insert into loans (loan_id, loan_amount, interest_rate, customer_id) values
+(301, 1000000, 9.5, 101),
+(302, 50000, 8, 102),
+(303, 150000, 10, 103),
+(304, 870000, 7, 104),
+(305, 30000, 5, 105);
+
+select *, rank() over(order by loan_amount desc) from loans;
+insert into loans (loan_id, loan_amount, interest_rate, customer_id) values
+(306, 10000, 9.5, 106);
+
+select *, dense_rank() Over (order by loan_amount desc) as 'Rank'
+from loans;
+
+select *, row_number() over (order by loan_amount desc) as 'Rank'
+from loans;
+
+select *, dense_rank() over (partition by customer_id order by loan_amount desc) as den_rank
+from loans;
+
+select *, sum(loan_amount) over (order by loan_amount desc) as sum_loan 
+from loans; 
+
+select *, lag(loan_amount) over (order by loan_amount desc) from loans;
+
+select *, lead(loan_amount) over (order by loan_amount desc) from loans;

@@ -409,3 +409,43 @@ insert into department (dept_id, department)
 values (4, 'Sales');
 
 #Joins
+#1st Inner join 
+#joins bankingdb main hai isme nhi ho raha isliya
+
+use employeedb;
+select * from employee;
+
+#SubQuery
+#1st Single SubQuery
+select *,
+(select max(salary) from employee)
+from employee;
+select *,
+(select min(salary) from employee) from employee;
+select salary,
+(select min(salary) from employee) from employee;
+
+#2nd Multipal query
+SELECT * FROM employee
+WHERE Employee_id IN (
+SELECT Employee_id FROM employee
+WHERE City = 'Nagpur'
+);
+
+select * from employee 
+where employee_name in (
+select employee_name from employee 
+where employee_age = '21'
+);
+
+#coreleted subquery
+
+
+
+
+
+
+
+
+
+
