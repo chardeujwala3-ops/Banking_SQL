@@ -455,3 +455,158 @@ from loans;
 select *, lag(loan_amount) over (order by loan_amount desc) from loans;
 
 select *, lead(loan_amount) over (order by loan_amount desc) from loans;
+
+use bankingdb;
+select * from loans;
+#IF condition 
+select *, if(loan_amount >= 50000, "high_balance", "low_balance") as Loan_comp
+from loans;
+
+select * from account;
+
+#Case
+select *,
+case
+when balance >=80000 then "Very_High_Balance"
+when balance >=30000 then "High_Balance"
+when balance >=10000 then "Medium_Balance"
+else "Low_balance"
+end as B
+from account;
+
+select *, if(balance >=30000 and account_type = 'commerce', 'Accepted', 'reject') as Loan_procedure
+from account;
+
+
+#foregin Key
+
+select * from customers;
+select * from account;
+
+update account
+set customerid =105
+where accountid =205;
+
+alter table account
+add constraint foreign key (customerid) references customers(customerid);
+
+select * from loans;
+select * from customers;
+
+alter table loans
+add constraint foreign key (customerid) references customers (customerid);
+
+delete from customers where customerid = 107;
+
+select * from transactions;
+select * from account;
+alter table transactions add constraint foreign key (accountid) references account (accountid);
+
+alter table transactions
+change column account_id  accountid int ;
+
+alter table loans
+change column customer_id customerid int;
+
+use bankingdb;
+select * from branches;
+select * from people;
+
+alter table branches
+add column customerid int;
+
+insert into branches (BranchID, branch_name, branch_address, branch_phone, customerid) values
+(101, 'Katol_Branch', 'Main_Road_Katol', 9876545678, 01),
+(102, 'Nagpur_Branch', 'Main_Road_Nagpur', 8765434567, 02),
+(103, 'Mumbai_Branch', 'Main_Road_Mumbai', 8765434567, 03),
+(104, 'Dehli_Branch', 'Main_Road_Dehli', 9876788667, 04);
+
+INSERT INTO people (customerid, customer_name, customer_phone, email) VALUES
+(01, 'Ujwala', 987656789, 'chardeujwala@gmail.com'),
+(02, 'Harshika', 987654345, 'chardeharshika@gmail.com'),
+(03, 'Saloni', 876544567, 'chardesaloni@gmail.com'),
+(04, 'Sojwal', 764435678, 'chardesojwal@gmail.com');
+
+alter table people
+add column branchid int;
+
+update people 
+set branchid = 101
+where customerid = 1;
+
+update people 
+set branchid = 102
+where customerid = 2;
+
+update people 
+set branchid = 103
+where customerid = 3;
+
+update people 
+set branchid = 104
+where customerid = 4;
+
+select * from branches;
+select * from people;
+alter table people add constraint fk_branch foreign key (branchid) references branches (branchid);
+
+use bankingdb;
+select * from loans;
+
+
+# VIEWS
+
+# creating a virtual table with the help of view
+
+ create view loan_ujwala as
+ select loan_id, loan_amount, end_date, customerid from loans
+ where loan_amount >=1000000;
+
+select * from loan_ujwala;
+
+use movies;
+select * from film;
+
+# INDEX
+
+select * from film
+where genre ='Action';
+
+create index ind_leadstudio on film(leadstudio(255));
+show indexes from film;
+
+# Lab Practice
+use bankingdb;
+select * from account;
+
+create view high_balance_account as
+select * from account
+where Balance >30000;
+
+select * from high_balance_account;
+
+select * from transactions;
+create or replace view high_balance_account as
+select A. accountid, A. account_type, A. balance, A. customerid,
+T. transactionid,
+T. transaction_date,
+T. transaction_type,
+T. Amount
+from account a
+inner join transactions t
+on a. accountid = t. accountid
+where a. balance > 30000;
+
+select * from high_balance_account;
+
+
+select accountid, account_type, balance, customerid, transactionid, transaction_date, transaction_type, amount
+from high_balance_account
+order by balance desc;
+
+select * from transactions;
+select * from account;
+
+
+
+
